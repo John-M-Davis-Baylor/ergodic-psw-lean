@@ -1,0 +1,214 @@
+\chapter{Conventions}
+
+This blueprint follows the Lean 4 formalization of B.~J.~Jackson and J.~M.~Davis,
+\emph{An ergodic approach to P\"otzsche--Siegmund--Wirth's region of exponential stability},
+\emph{Nonlinear Analysis: Hybrid Systems} \textbf{36} (2020), 100848,
+built on \texttt{timescales-lean/TimeScales}. Where a printed statement fails, the Lean theorem
+states the corrected version.
+
+$\T$ is unbounded above, and from some point on it is an ordered union of maximal intervals.
+In Lean the sequence $(s_n)$ starts at $n=0$, and a graininess is a pair of a real number and
+a Boolean that records the asterisk.
+
+\chapter{Extended graininesses}
+
+\begin{theorem}[P\"otzsche--Siegmund--Wirth, Theorem 1.1]
+\label{bp:psw}
+\lean{PSW.isExpStable_scalar_iff}
+\leanok
+Let $\T$ be unbounded above. The equation $x^\Delta=\lambda x$ is exponentially stable if and only if $\lambda\in S(\T)$: either the averages in (C1) have negative upper limit, or $1+\mu(t)\lambda=0$ for arbitrarily large $t$.
+\end{theorem}
+\begin{proof}
+\leanok
+Take logarithms of $|e_\lambda(t,t_0)|$. A zero of $1+\mu\lambda$ at arbitrarily large $t$ makes every solution vanish eventually.
+\end{proof}
+
+\begin{definition}[Definitions 1.1 and 1.2]
+\label{bp:decomp}
+\lean{ErgodicPSW.IsMaximalInterval, ErgodicPSW.Decomposition, ErgodicPSW.definition_1_1, ErgodicPSW.definition_1_2}
+\leanok
+A decomposition of $\T$ into ordered maximal intervals $I_n$, each either a jump $[t,\sigma(t))$ or an interval of right-dense points (marked by an asterisk). The extended graininess $s_n$ is the $\Delta$-measure of $I_n$.
+\end{definition}
+
+\begin{theorem}[Equation (2.1)]
+\label{bp:sums}
+\lean{ErgodicPSW.Decomposition.integral_eq_sum, ErgodicPSW.Decomposition.mem_S_iff}
+\leanok
+The integral in (C1) up to the end of $I_n$ is $\sum s_p^*\textup{Re}\lambda+\sum\log|1+s_p\lambda|$. Moreover $\lambda\in S(\T)$ if and only if $1+s_n\lambda=0$ for infinitely many jumps, or these sums are at most $-\alpha\sum s_p$ for some $\alpha>0$ and \emph{all} large $n$.
+\end{theorem}
+\begin{proof}
+\uses{bp:psw,bp:decomp}
+\leanok
+Evaluate the integral over each maximal interval. Inside an interval the sum is linear in $t$, so the endpoints decide the upper limit.
+\end{proof}
+
+\chapter{Frequencies}
+
+\begin{definition}[Definitions 2.1 and 2.2]
+\label{bp:freq}
+\lean{ErgodicPSW.asymptotic, ErgodicPSW.definition_2_1, ErgodicPSW.relFreq}
+\leanok
+\uses{bp:decomp}
+$M_\infty$ is the set of subsequential limits of $(s_n)$, with asterisks. The relative frequency $p_m$ is the supremum of the upper densities of the subsequences that converge to $m$.
+\end{definition}
+
+\begin{theorem}[The supremum is attained]
+\label{bp:max}
+\lean{ErgodicPSW.exists_upperFreq_eq_relFreq, ErgodicPSW.exists_isMaximalSub, ErgodicPSW.relFreq_eq_of_isMaximalSub}
+\leanok
+For every $m\in M_\infty$ some subsequence converging to $m$ has upper density $p_m$. If $M_\infty$ is finite, there is a maximal subsequence, which contains every other one up to finitely many terms.
+\end{theorem}
+\begin{proof}
+\uses{bp:freq}
+\leanok
+Splice longer and longer pieces of near-optimal subsequences. For finite $M_\infty$ take all terms close to $m$.
+\end{proof}
+
+\begin{theorem}[Coupled and uncoupled frequencies, Definition 2.4]
+\label{bp:coupled}
+\lean{ErgodicPSW.limitVectors, ErgodicPSW.limitVectors_sum, ErgodicPSW.le_relFreq, ErgodicPSW.one_le_sum_relFreq}
+\leanok
+The limiting vectors of coupled frequencies have sum $1$, each component is at most the uncoupled frequency, and the uncoupled frequencies have sum at least $1$.
+\end{theorem}
+\begin{proof}
+\uses{bp:max}
+\leanok
+Pass to the limit in the finite counts.
+\end{proof}
+
+\begin{lemma}[Lemma 2.1]
+\label{bp:sets}
+\lean{ErgodicPSW.lemma_2_1, ErgodicPSW.liminf_eq_iInter}
+\leanok
+For a sequence of sets with the Bolzano--Weierstrass property, $\limsup A_n$ is the union and $\liminf A_n$ the intersection of the subsequential limits.
+\end{lemma}
+\begin{proof}
+\leanok
+Extract a subsequence along which the point stays in, or stays out, and then a convergent one.
+\end{proof}
+
+\chapter{The regular case}
+
+\begin{theorem}[Periodic, almost periodic, regular]
+\label{bp:regular}
+\lean{ErgodicPSW.IsPeriodic.isAlmostPeriodic, ErgodicPSW.IsAlmostPeriodic.isRegular, ErgodicPSW.T2_region, ErgodicPSW.T3_region, ErgodicPSW.T4_region, ErgodicPSW.pab_region}
+\leanok
+Periodic implies almost periodic, which implies regular. The regions of $\mathbb P_{a,b}$, $\T_2$, $\T_3$, $\T_4$ have the weights $1:1$, $2:1$, $1:1:1$ and $1:2:1$.
+\end{theorem}
+\begin{proof}
+\uses{bp:freq}
+\leanok
+Count the members of a cycle.
+\end{proof}
+
+\begin{theorem}[Theorem 2.2]
+\label{bp:t22}
+\lean{ErgodicPSW.theorem_2_2}
+\leanok
+Let $\T$ be regular with bounded graininess and finite $M_\infty\subset(0,\infty)$, and let $d_m$ be the number of members of the maximal subsequence of $m$ in each cycle. Then $\lambda\in S(\T)$ if and only if $\exp\bigl(\sum d_{m^*}m^*\,\textup{Re}\lambda\bigr)\prod|1+m\lambda|^{d_m}<1$.
+\end{theorem}
+\begin{proof}
+\uses{bp:sums,bp:max,bp:regular}
+\leanok
+The frequencies converge to $d_m/K$, so there is one limiting vector. Where $1+m\lambda=0$, the factors $|1+s_n\lambda|$ along the maximal subsequence tend to $0$, and either (C2) holds or the averages tend to $-\infty$.
+\end{proof}
+
+\begin{theorem}[Bounded graininess is needed]
+\label{bp:unbounded}
+\lean{ErgodicPSW.unbounded_regular}
+\leanok
+The time scale with graininesses $1,1,1,2,1,3,1,4,\dots$ is regular with $M_\infty=\{1\}$. At $\lambda=-1/2$ inequality (2.7) holds, but $\lambda\notin S(\T)$.
+\end{theorem}
+\begin{proof}
+\uses{bp:sums}
+\leanok
+The sums of logarithms are at least $-n$, while $t_n$ grows quadratically.
+\end{proof}
+
+\chapter{The irregular case}
+
+\begin{theorem}[Theorem 3.1, corrected]
+\label{bp:t31}
+\lean{ErgodicPSW.mem_S_iff_forall_cluster, ErgodicPSW.S_eq_iInter_cluster, ErgodicPSW.S_eq_iInter_blocks}
+\leanok
+If every asymptotic graininess keeps a positive frequency, then $S(\T)$ is the \emph{intersection} of the regions (2.7) over all limiting vectors of coupled frequencies. If the frequencies move along segments between block ends, the limits at the block ends suffice.
+\end{theorem}
+\begin{proof}
+\uses{bp:sums,bp:coupled}
+\leanok
+The averages are asymptotic to a linear functional of the frequency vector. It is eventually below $-\alpha$ if and only if it is negative at every limiting vector.
+\end{proof}
+
+\begin{theorem}[Theorem 3.1, Step 2]
+\label{bp:step2}
+\lean{ErgodicPSW.theorem_3_1_step_2}
+\leanok
+$S(\T)$ is contained in the union of the regions of the time scales $m\mathbb Z$ and $\mathbb P_{m^*,m}$.
+\end{theorem}
+\begin{proof}
+\uses{bp:t31}
+\leanok
+By maximality no two intervals are adjacent, so the intervals carry at most half of the frequency. A convex combination of nonnegative logarithms is not negative.
+\end{proof}
+
+\begin{theorem}[Example 3.3 and the printed union]
+\label{bp:t6}
+\lean{ErgodicPSW.T5_region, ErgodicPSW.T6_region, ErgodicPSW.theorem_3_1_union_false, ErgodicPSW.T5_relFreq_one, ErgodicPSW.T6_relFreq_one, ErgodicPSW.T5_irregular, ErgodicPSW.T6_irregular}
+\leanok
+$S(\T_5)$ and $S(\T_6)$ are intersections of two regions. For $\T_6$ and $\lambda=-3/2$ inequality (2.7) holds for $\vec P(m_1)=(10,\pi-1)/(\pi+9)$, but the equation is not exponentially stable.
+\end{theorem}
+\begin{proof}
+\uses{bp:t31}
+\leanok
+Here $|1+\lambda|=1/2$ and $|1+2\lambda|=2$, so (2.7) says that $1$ is more frequent than $2$. This is true for $\vec P(m_1)$ since $\pi<11$ and false for $\vec P(m_2)=(1,\pi-1)/\pi$.
+\end{proof}
+
+\begin{theorem}[Examples 3.1 and 3.2]
+\label{bp:ex3}
+\lean{ErgodicPSW.example_3_1_region, ErgodicPSW.example_3_1_irregular, ErgodicPSW.example_3_2_region, ErgodicPSW.example_3_2_irregular}
+\leanok
+In Example 3.1 the region is the intersection of three regions with the printed weights. In Example 3.2 it is the intersection of four, with the weights $16:1:6:1$, $16:1:24:1$, $64:1:24:1$ and $64:1:24:4$ for $\frac14,1,3,5$.
+\end{theorem}
+\begin{proof}
+\uses{bp:t31}
+\leanok
+Count the labels at the ends of the blocks.
+\end{proof}
+
+\chapter{Components of the region}
+
+\begin{theorem}[Critical points and the discriminant]
+\label{bp:morse}
+\lean{ErgodicPSW.equation_4_1, ErgodicPSW.discriminant_eq, ErgodicPSW.discriminant_neg}
+\leanok
+The critical points of $f$ where $f\ne0$ are the points $(x,0)$ with $m_1+2\sum m_id_i/(1+m_ix)=0$. The Hessian determinant is negative there, so they are nondegenerate saddles.
+\end{theorem}
+\begin{proof}
+\leanok
+Differentiate $\log f$.
+\end{proof}
+
+\begin{theorem}[Counting components]
+\label{bp:count}
+\lean{ErgodicPSW.card_components_eq, ErgodicPSW.card_components_iInter_le, ErgodicPSW.simplyConnected_component}
+\leanok
+The set $\{f<1\}$ has one component more than $f$ has saddles with value at least $1$. An intersection of $p$ such sets has at most $1+p(n-1)$ components. All components are simply connected.
+\end{theorem}
+\begin{proof}
+\uses{bp:morse}
+\leanok
+The sets are convex in the vertical direction and symmetric, so they retract onto the real axis. Two neighboring components are separated by a saddle.
+\end{proof}
+
+\begin{theorem}[Theorem 4.3]
+\label{bp:t43}
+\lean{ErgodicPSW.theorem_4_3_regular, ErgodicPSW.theorem_4_3_blocks}
+\leanok
+If $\T$ is regular, $S(\T)$ has at most $n$ components, all simply connected. If $\T$ is irregular with $p$ limiting vectors at the block ends, it has at most $1+p(n-1)$ components, hence at most $n^2$ for $p\le n$.
+\end{theorem}
+\begin{proof}
+\uses{bp:t22,bp:t31,bp:count}
+\leanok
+Write the regions (2.7) as sublevel sets of $f$.
+\end{proof}
+

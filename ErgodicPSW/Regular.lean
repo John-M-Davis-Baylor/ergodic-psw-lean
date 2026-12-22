@@ -82,11 +82,11 @@ theorem IsPeriodic.isAlmostPeriodic {g : ℕ → ℝ × Bool} (h : IsPeriodic g)
     symm
     refine Finset.card_bij (fun i _ ↦ i + n * K) ?_ (fun _ _ _ _ h ↦ by omega) ?_
     · intro i hi
-      simp only [cycle, Finset.mem_filter, Finset.mem_Ico, mem_setOf_eq, zero_mul, zero_add,
+      simp only [cycle, Finset.mem_filter, Finset.mem_Ico, mem_ofPred_eq, zero_mul, zero_add,
         one_mul, add_mul, hmul] at hi ⊢
       exact ⟨⟨by omega, by omega⟩, hi.2⟩
     · intro i hi
-      simp only [cycle, Finset.mem_filter, Finset.mem_Ico, mem_setOf_eq, zero_mul, zero_add,
+      simp only [cycle, Finset.mem_filter, Finset.mem_Ico, mem_ofPred_eq, zero_mul, zero_add,
         one_mul, add_mul] at hi ⊢
       refine ⟨i - n * K, ⟨⟨by omega, by omega⟩, ?_⟩, by omega⟩
       rw [← hmul n (i - n * K), Nat.sub_add_cancel hi.1.1]; exact hi.2
@@ -310,7 +310,7 @@ theorem theorem_2_2 {T : TimeScale} (D : Decomposition T) (hreg : RegularData D.
   rw [S_eq_iInter_cluster D hc (exists_length_bound (fun k ↦ hpos _ (Subtype.property k)) c)
       (by rw [limitVectors_eq_of_tendsto hlim]; rintro _ rfl; exact hv),
     limitVectors_eq_of_tendsto hlim, biInter_singleton, region_smul _ _ (inv_pos.2 hK), region,
-    mem_setOf_eq]
+    mem_ofPred_eq]
   simp only [Real.rpow_natCast]
 
 /-- **Equation (3.1).** If the last member of a maximal subsequence in the `r`-th cycle sits at

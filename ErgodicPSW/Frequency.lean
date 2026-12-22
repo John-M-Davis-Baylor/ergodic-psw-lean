@@ -268,7 +268,7 @@ theorem exists_upperFreq_eq_relFreq {g : ℕ → ℝ × Bool} {m : ℝ × Bool} 
     refine div_le_div_of_nonneg_right ?_ (Nat.cast_nonneg _)
     norm_cast
     refine Finset.card_le_card fun i hi ↦ ?_
-    simp only [Finset.mem_filter, Finset.mem_range, mem_diff, mem_setOf_eq, not_lt] at hi ⊢
+    simp only [Finset.mem_filter, Finset.mem_range, mem_diff, mem_ofPred_eq, not_lt] at hi ⊢
     exact ⟨hi.1, z, hi.2.2, hi.1.trans_le (hBF z), hi.2.1⟩
   have hub : r ≤ upperFreq S := by
     refine le_of_forall_pos_le_add fun ε hε ↦ ?_

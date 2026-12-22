@@ -71,7 +71,7 @@ theorem mem_region_iff {m : ι → ℝ × Bool} {l : ℂ} (hl : AsympRegressive 
     congr 1 <;> refine Finset.sum_congr rfl fun k hk ↦ ?_
     · simp [weight, (Finset.mem_filter.1 hk).2, mul_assoc]
     · simp [weight, (Finset.mem_filter.1 hk).2]
-  rw [region, mem_setOf_eq]
+  rw [region, mem_ofPred_eq]
   rw [← Real.log_neg_iff (by positivity), Real.log_mul (Real.exp_pos _).ne' hprod.ne',
     Real.log_exp, Real.log_prod (fun k hk ↦ (hpos k hk).ne'), hsum]
   rw [Finset.sum_congr rfl fun k hk ↦ Real.log_rpow
@@ -80,14 +80,14 @@ theorem mem_region_iff {m : ι → ℝ × Bool} {l : ℂ} (hl : AsympRegressive 
 /-- Inequality (2.7) holds trivially where a factor with positive exponent vanishes. -/
 theorem mem_region_of_zero {m : ι → ℝ × Bool} {l : ℂ} {v : ι → ℝ} {k : ι} (hk : (m k).2 = false)
     (hz : 1 + ((m k).1 : ℂ) * l = 0) (hv : v k ≠ 0) : l ∈ region m v := by
-  rw [region, mem_setOf_eq, Finset.prod_eq_zero (i := k) (by simp [hk]) (by rw [hz, norm_zero, Real.zero_rpow hv])]
+  rw [region, mem_ofPred_eq, Finset.prod_eq_zero (i := k) (by simp [hk]) (by rw [hz, norm_zero, Real.zero_rpow hv])]
   simp
 
 /-- Weighting patterns are only determined up to a positive factor (Definition 2.5). -/
 theorem region_smul (m : ι → ℝ × Bool) (v : ι → ℝ) {K : ℝ} (hK : 0 < K) :
     region m (fun k ↦ K * v k) = region m v := by
   ext l
-  rw [region, region, mem_setOf_eq, mem_setOf_eq]
+  rw [region, region, mem_ofPred_eq, mem_ofPred_eq]
   have h1 : (∑ k with (m k).2 = true, K * v k * (m k).1) * l.re =
       ((∑ k with (m k).2 = true, v k * (m k).1) * l.re) * K := by
     rw [Finset.sum_mul, Finset.sum_mul, Finset.sum_mul]

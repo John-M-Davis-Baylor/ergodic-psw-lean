@@ -734,7 +734,7 @@ theorem card_components_eq (hm : ∀ i, 0 < m i) (hd : ∀ i, 0 < d i) (hA0 : 0 
       rw [h3, Set.ncard_image_of_injective _ e.injective]
       have h4 : {j : Fin Z.card | (j : ℕ) < k} = Fin.castLE (hcard ▸ hk) '' (univ : Set (Fin k)) := by
         ext j
-        simp only [mem_setOf_eq, image_univ, mem_range]
+        simp only [mem_ofPred_eq, image_univ, mem_range]
         exact ⟨fun h ↦ ⟨⟨j, h⟩, rfl⟩, by rintro ⟨i, rfl⟩; exact i.2⟩
       rw [h4, Set.ncard_image_of_injective _ (Fin.castLE_injective _)]
       simp [Set.ncard_univ]

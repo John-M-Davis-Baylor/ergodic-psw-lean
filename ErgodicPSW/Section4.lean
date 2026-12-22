@@ -124,7 +124,7 @@ theorem theorem_4_3_regular {T : TimeScale} (D : Decomposition T) {K : ℕ}
   have hS : S T = ⋂ _ : Unit, region (Subtype.val : asymptotic D.g → ℝ × Bool)
       (fun k ↦ (d k : ℝ)) := by
     ext l
-    rw [iInter_const, theorem_2_2 D hreg hbdd hpos l, region, mem_setOf_eq]
+    rw [iInter_const, theorem_2_2 D hreg hbdd hpos l, region, mem_ofPred_eq]
     simp only [Real.rpow_natCast]
   rw [hS]
   have h := components_iInter_region (R := Unit) (m := (Subtype.val : asymptotic D.g → ℝ × Bool))
