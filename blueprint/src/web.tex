@@ -1,0 +1,26 @@
+\documentclass{report}
+
+\usepackage{amssymb, amsthm, amsmath}
+\usepackage{hyperref}
+\usepackage[showmore, dep_graph]{blueprint}
+
+\input{macros/common}
+\input{macros/web}
+
+\home{https://john-m-davis-baylor.github.io/ergodic-psw-lean}
+\github{https://github.com/John-M-Davis-Baylor/ergodic-psw-lean}
+\dochome{https://john-m-davis-baylor.github.io/ergodic-psw-lean/docs}
+
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\title{An Ergodic Approach to the Region of Exponential Stability --- Lean 4 Blueprint}
+\author{John M. Davis}
+
+\begin{document}
+\maketitle
+\input{content}
+\end{document}

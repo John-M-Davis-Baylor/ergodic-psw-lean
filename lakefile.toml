@@ -1,0 +1,26 @@
+name = "ergodic_psw"
+version = "0.1.0"
+keywords = ["math", "time-scales", "exponential-stability", "dynamic-equations"]
+defaultTargets = ["PSW", "ErgodicPSW"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+# Linear systems and forward solutions without regressivity (Bohner & Peterson, Ch. 5).
+# TimeScales (the AFTS core library) and Mathlib arrive transitively through it.
+[[require]]
+name = "BPCh5"
+git = "https://github.com/John-M-Davis-Baylor/BP-Ch5-lean.git"
+rev = "1a6c147b9a9e48828603bbdd232b1a80e0f40235"
+
+# The Pötzsche–Siegmund–Wirth criterion (Theorem 1.1 of the paper).
+[[lean_lib]]
+name = "PSW"
+globs = ["PSW.*"]
+
+[[lean_lib]]
+name = "ErgodicPSW"
+globs = ["ErgodicPSW.*"]
