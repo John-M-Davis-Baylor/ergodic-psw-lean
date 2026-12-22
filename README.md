@@ -30,7 +30,8 @@ Names are in the namespace `ErgodicPSW` unless a longer name is given.
 | Definition 2.5 (weights) | `region_smul` | `Criterion` |
 | Lemma 2.1 | `lemma_2_1`, `liminf_eq_iInter` | `Algorithm` |
 | Theorem 2.2 | `theorem_2_2`, `unbounded_regular` | `Regular`, `Unbounded` |
-| Equations (3.1), (3.2) | `equation_3_1`, `equation_3_2` | `Regular`, `Algorithm` |
+| Equation (3.1) | `equation_3_1` | `Regular` |
+| Equation (3.2) | false as printed: `equation_3_2_false`; replacement: `norm_cfreq_sub_le` | `Oscillation` |
 | Theorem 3.1 | `S_eq_iInter_cluster`, `S_eq_iInter_blocks`, `theorem_3_1_step_2`, `theorem_3_1_union_false` | `Criterion`, `Algorithm`, `Irregular` |
 | Example 3.1 | `example_3_1_region`, `example_3_1_irregular` | `Example31` |
 | Example 3.2 | `example_3_2_region`, `example_3_2_irregular` | `Example32` |

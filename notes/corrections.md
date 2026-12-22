@@ -18,6 +18,7 @@ Lean names are in the namespace `ErgodicPSW`. The Lean theorems prove the correc
 | Example 3.2, ranges | The ranges are used for $m\ge5$. | For $m\le4$ the last range of round $m-1$ ends after the first range of round $m$. | `Ranges32`, `ranges32` |
 | Example 3.2, second value | To get the asymptotic value $3$, replace the constant $2$ by $1$. | $\sum_{i\le n}n^i/i!$ is asymptotic to $e^n/2$, so the quotient tends to $2$ and the printed term to $4$. | numerical; the Lean theorem assumes the value $3$ |
 | Example 3.2, vectors | In the order $\frac14,1,3,5$ the limiting vectors are $(16,1,6,1)/24$, $(16,1,24,1)/42$, $(64,1,24,1)/90$ and $(64,1,24,4)/93$ after the runs of $1$, $3$, $\frac14$ and $5$. | Counting along the printed ranges. | `example_3_2_region`, `P32_eq` |
+| Equation (3.2) | Replace it by: after $n$ terms each partial frequency differs from $d_k/K$ by at most $d_k/n$. | In (3.2) all components are taken at the members of one $S_m$, while (3.1) compares the frequency of $m$ at members of its own $S_m$. With $K=10$ and weights $1:1:8$ the printed bound can fail for $r=2$. The conclusion, that all $\vec P(m)$ equal $\vec p$ for regular $\mathbb T$, is correct. | `equation_3_2_false`, `norm_cfreq_sub_le` |
 | Section 4, formula for $f_y$ | The factor is $m_i^2d_i$, not $m_id_i$. | Chain rule. The critical points and (4.1) do not change. | `hasDerivAt_profile_y`, `equation_4_1` |
 | Theorem 4.3, first sentence | The number of components of $\{f<1\}$ is one more than the number of saddles with critical value *at least* $1$. | The region is already disconnected when a saddle value is above $1$. | `card_components_eq` |
 | Theorem 4.3, irregular case | With $p$ regions the bound is $1+p(n-1)$. For $p\le n$ this implies the printed bound $n^2$. | A component of an intersection is bounded on the real axis by saddles of the $p$ functions. | `theorem_4_3_blocks`, `components_iInter_region` |
@@ -34,6 +35,13 @@ Lean names are in the namespace `ErgodicPSW`. The Lean theorems prove the correc
 
 ## Smaller points
 
+- Definition 2.2: a subsequence that attains the supremum need not contain all terms near $m$. "Maximal" should mean that $S_m$ contains every subsequence converging to $m$, up to finitely many terms. For finite $M_\infty$ the terms within a small distance of $m$ form such a subsequence, which also shows that the supremum is attained (`IsMaximalSub`, `isMaximalSub_near`, `relFreq_eq_of_isMaximalSub`).
+- (2.8) is not equivalent to (C1): sums that stay below a negative constant satisfy (2.8), but their averages can tend to $0$. The proofs here work with the averages.
+- Example 2.2: the count $\lfloor10^n/\pi\rfloor$ of the ones in $\mathbb T_5$ refers to $s_1,\dots,s_{10^n}$.
+- Example 2.3(2): $\vec P_1(m_3)=(0,0,1)$ for $\mathbb T_4$, not $(1,0,0)$.
+- Theorem 3.1, Step 2 and Figure 6: the union runs over all pairs $\mathbb P_{m_k^*,m_l}$ (`theorem_3_1_step_2`).
+- Section 4, formula for $f_x$: the inner products have the index $j$ in the factors.
+- Theorem 4.1, as quoted: no critical values in $[a,b]$, endpoints included.
 - Section 1: with a fixed $t_0$ and $\log0=-\infty$, one single zero of $1+\mu(t)\lambda$ satisfies (C1) as printed. The Lean definition of $S_{\mathbb C}(\mathbb T)$ asks for regressivity from some point on, and infinitely many zeros are the case (C2) (`PSW.S`, `PSW.isExpStable_scalar_iff`).
 - Section 1: the order of maximal intervals should compare $r\in I_j$ with $s\in I_k$.
 - Example 2.2: the last line of the list for $\mathbb T_5$ should read $s_{714}=s_{715}=\cdots=s_{1000}=1$.

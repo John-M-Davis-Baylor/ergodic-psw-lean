@@ -10,6 +10,7 @@ import ErgodicPSW.Regular
 import ErgodicPSW.Construct
 import ErgodicPSW.Runs
 import ErgodicPSW.Algorithm
+import ErgodicPSW.Oscillation
 import ErgodicPSW.Patterns
 import ErgodicPSW.Examples
 import ErgodicPSW.Unbounded

@@ -71,6 +71,8 @@ import ErgodicPSW
 #print axioms ErgodicPSW.RegularData.relFreq_eq
 #print axioms ErgodicPSW.equation_3_1
 #print axioms ErgodicPSW.equation_3_2
+#print axioms ErgodicPSW.equation_3_2_false
+#print axioms ErgodicPSW.norm_cfreq_sub_le
 #print axioms ErgodicPSW.T5_relFreq_two
 #print axioms ErgodicPSW.T6_relFreq_two
 #print axioms ErgodicPSW.T6_region_ssubset_union
