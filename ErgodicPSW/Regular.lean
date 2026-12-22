@@ -123,9 +123,10 @@ theorem IsAlmostPeriodic.isRegular {g : ℕ → ℝ × Bool} (h : IsAlmostPeriod
 
 /-! ### Frequencies of regular sequences -/
 
-/-- If every cycle of length `K` contains `d` members of `Q`, then `Q` has frequency `d / K`. -/
-theorem tendsto_freq_of_cycleCount {Q : Set ℕ} {K d : ℕ} (hK : 0 < K)
-    (h : ∀ n, cycleCount Q K n = d) : Tendsto (freq Q) atTop (𝓝 (d / K)) := by
+/-- If every cycle of length `K` contains `d` members of `Q`, then the partial frequency of `Q`
+after `n` terms differs from `d / K` by at most `d / n`. -/
+theorem abs_freq_sub_le_of_cycleCount {Q : Set ℕ} {K d : ℕ} (hK : 0 < K)
+    (h : ∀ n, cycleCount Q K n = d) {n : ℕ} (hn : 0 < n) : |freq Q n - d / K| ≤ d / n := by
   classical
   set N : ℕ → ℕ := fun n ↦ ((Finset.range n).filter (· ∈ Q)).card
   have hN : ∀ q, N (q * K) = q * d := by
@@ -167,16 +168,21 @@ theorem tendsto_freq_of_cycleCount {Q : Set ℕ} {K d : ℕ} (hK : 0 < K)
     have h6 := mul_le_mul_of_nonneg_right h4 hd
     rw [mul_assoc, mul_div_cancel₀ _ hK'.ne'] at h5 h6
     rw [abs_le]; constructor <;> linarith
-  rw [tendsto_iff_norm_sub_tendsto_zero]
-  refine squeeze_zero' (Eventually.of_forall fun _ ↦ norm_nonneg _) ?_
-    (tendsto_const_div_atTop_nhds_zero_nat (d : ℝ))
-  filter_upwards [eventually_gt_atTop 0] with n hn
   have hn' : (0 : ℝ) < n := by exact_mod_cast hn
-  rw [Real.norm_eq_abs, le_div_iff₀ hn',
+  rw [le_div_iff₀ hn',
     show |freq Q n - d / K| * n = |(freq Q n - d / K) * n| by rw [abs_mul, abs_of_pos hn'], sub_mul]
   have : freq Q n * n = N n := by unfold freq; rw [div_mul_cancel₀ _ hn'.ne']
   rw [this, mul_comm (_ / _)]
   exact hb n
+
+/-- If every cycle of length `K` contains `d` members of `Q`, then `Q` has frequency `d / K`. -/
+theorem tendsto_freq_of_cycleCount {Q : Set ℕ} {K d : ℕ} (hK : 0 < K)
+    (h : ∀ n, cycleCount Q K n = d) : Tendsto (freq Q) atTop (𝓝 (d / K)) := by
+  rw [tendsto_iff_norm_sub_tendsto_zero]
+  refine squeeze_zero' (Eventually.of_forall fun _ ↦ norm_nonneg _) ?_
+    (tendsto_const_div_atTop_nhds_zero_nat (d : ℝ))
+  filter_upwards [eventually_gt_atTop 0] with n hn
+  exact abs_freq_sub_le_of_cycleCount hK h hn
 
 variable {g : ℕ → ℝ × Bool} {K : ℕ} {S : ℝ × Bool → Set ℕ} {d : ℝ × Bool → ℕ}
 

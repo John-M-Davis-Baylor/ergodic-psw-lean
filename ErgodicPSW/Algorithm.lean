@@ -19,7 +19,8 @@ import ErgodicPSW.Construct
   sum is therefore at least `1`.
 * `theorem_3_1_step_2`: `S(T)` lies in the union of the regions of the constant graininesses `m ℤ`
   and of the time scales `P_{m*, m}`.
-* `equation_3_2`.
+* `equation_3_2`: the passage from componentwise bounds to (3.2). The componentwise bounds can fail
+  for the vectors `P_r(m)`, see `equation_3_2_false` in `ErgodicPSW.Oscillation`.
 -/
 
 open Set Filter Topology
@@ -262,8 +263,9 @@ end Step2
 
 /-! ### Equation (3.2) -/
 
-/-- **Equation (3.2)**: the bounds (3.1) for the components give a bound for the Euclidean
-distance of two consecutive partial frequency vectors. -/
+/-- The step from (3.1) to **equation (3.2)**: *if* all components satisfy the bound (3.1), the
+Euclidean distance satisfies (3.2). For the vectors `P_r(m)` the hypothesis can fail, and so can
+(3.2): see `equation_3_2_false`. -/
 theorem equation_3_2 {K : ℝ} {d : ι → ℝ} {P P' : ι → ℝ}
     (h : ∀ k, |P' k - P k| ≤ (K - d k) / (K + d k) * (d k / K)) :
     ‖WithLp.toLp 2 (P' - P)‖ ^ 2 ≤ ∑ k, (K - d k) ^ 2 / (K + d k) ^ 2 * (d k / K) ^ 2 := by
