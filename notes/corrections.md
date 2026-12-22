@@ -2,7 +2,7 @@
 
 This note lists, in our own words, what changes in Jackson and Davis, *An ergodic approach to Pötzsche–Siegmund–Wirth's region of exponential stability*, Nonlinear Analysis: Hybrid Systems 36 (2020), 100848, [doi:10.1016/j.nahs.2019.100848](https://doi.org/10.1016/j.nahs.2019.100848). Read it next to the published article.
 
-Lean names are in the namespace `ErgodicPSW`. The Lean theorems prove the corrected statements. Where the last column says "numerical", the point was checked by computation and not proved in Lean.
+Lean names are in the namespace `ErgodicPSW`. The Lean theorems prove the corrected statements.
 
 ## Statements
 
@@ -16,13 +16,17 @@ Lean names are in the namespace `ErgodicPSW`. The Lean theorems prove the correc
 | Definition 2.3(2) | In an almost periodic time scale every $s_n$ belongs to $M_\infty$. | Equal counts of the exact members of $M_\infty$ say nothing about the other terms, which can approach several members of $M_\infty$ irregularly. Then the time scale need not be regular. | `IsAlmostPeriodic`, `IsAlmostPeriodic.isRegular` |
 | Example (2.2) | The intervals are $[n+1,\,n+1+0.9^n]$, not $[n+1,\,0.9^n(n+2)]$. | The printed right endpoint falls below $n+1$, already for $n=3$. The listed graininesses belong to the corrected intervals. | `example_2_2_region` |
 | Example 3.2, ranges | The ranges are used for $m\ge5$. | For $m\le4$ the last range of round $m-1$ ends after the first range of round $m$. | `Ranges32`, `ranges32` |
-| Example 3.2, second value | To get the asymptotic value $3$, replace the constant $2$ by $1$. | $\sum_{i\le n}n^i/i!$ is asymptotic to $e^n/2$, so the quotient tends to $2$ and the printed term to $4$. | numerical; the Lean theorem assumes the value $3$ |
+| Example 3.2, second value | To get the asymptotic value $3$, replace the constant $2$ by $1$. | $\sum_{i\le n}n^i/i!$ is asymptotic to $e^n/2$, so the quotient tends to $2$ and the printed term to $4$. | `tendsto_poisson_half`, `tendsto_example_3_2_line`, `example_3_2_sequence` |
 | Example 3.2, vectors | In the order $\frac14,1,3,5$ the limiting vectors are $(16,1,6,1)/24$, $(16,1,24,1)/42$, $(64,1,24,1)/90$ and $(64,1,24,4)/93$ after the runs of $1$, $3$, $\frac14$ and $5$. | Counting along the printed ranges. | `example_3_2_region`, `P32_eq` |
+| Example 3.2, region | The intersection is the region for $m_3=3$ alone. It has three components: one contains $-4$, a very small one contains $-1$, and one has $0$ on its boundary. | The region for the weights $16:1:24:1$ is contained in the other three. Each point $-1/m$ belongs to $S_{\mathbb C}(\mathbb T)$, and the graininess $1$ has little weight. | `example_3_2_eq`, `example_3_2_components`, `example_3_2_points` |
+| Example 3.3 | Each intersection is the region for $m_2=2$ alone. | $\lvert1+2\lambda\rvert<1$ implies $\lvert1+\lambda\rvert<1$, so a larger weight of $m_1=1$ gives a larger region. | `example_3_3_T5`, `example_3_3_T6` |
+| Example (2.2), limit of $E_n$ | The sets $E_n$ converge to the Hilger disk up to boundary points, with its center included. | At a boundary point other than $0$ the sums in (2.1) are negative, but their averages tend to $0$. The exact limit is the closed disk without $0$. | `example_2_2_limit`, `example_2_2_setTendsto` |
+| Definition 2.3(1) and $p$-periodic time scales | The two notions agree if $\min\mathbb T+p$ is the left endpoint of a maximal interval. | $[0,1]\cup[2,4]\cup[5,7]\cup\cdots$ is $3$-periodic in the second sense, but its first extended graininess does not recur. | `periodic_iff` |
 | Equation (3.2) | Replace it by: after $n$ terms each partial frequency differs from $d_k/K$ by at most $d_k/n$. | In (3.2) all components are taken at the members of one $S_m$, while (3.1) compares the frequency of $m$ at members of its own $S_m$. With $K=10$ and weights $1:1:8$ the printed bound can fail for $r=2$. The conclusion, that all $\vec P(m)$ equal $\vec p$ for regular $\mathbb T$, is correct. | `equation_3_2_false`, `norm_cfreq_sub_le` |
 | Section 4, formula for $f_y$ | The factor is $m_i^2d_i$, not $m_id_i$. | Chain rule. The critical points and (4.1) do not change. | `hasDerivAt_profile_y`, `equation_4_1` |
 | Theorem 4.3, first sentence | The number of components of $\{f<1\}$ is one more than the number of saddles with critical value *at least* $1$. | The region is already disconnected when a saddle value is above $1$. | `card_components_eq` |
-| Theorem 4.3, irregular case | With $p$ regions the bound is $1+p(n-1)$. For $p\le n$ this implies the printed bound $n^2$. | A component of an intersection is bounded on the real axis by saddles of the $p$ functions. | `theorem_4_3_blocks`, `components_iInter_region` |
-| Example 4.1 | At $m_3\approx77.9054$ there are three components, not two. | At that value the inequality fails at the saddle itself, which separates two components. At $m_3\approx12.8565$ the paper counts in this way. | `card_components_eq`; the two thresholds are numerical |
+| Theorem 4.3, irregular case | With $p$ regions the bound is $1+p(n-1)$. If $p$ is at most the number $N$ of elements of $M_\infty$, it is at most $N^2$. | A component of an intersection is bounded on the real axis by saddles of the $p$ functions. | `theorem_4_3_blocks`, `theorem_4_3_sq` |
+| Example 4.1 | At $m_3\approx77.9054$ there are three components, not two. | At that value the inequality fails at the saddle itself, which separates two components. At $m_3\approx12.8565$ the paper counts in this way. | `example_4_1`, `example_4_1_saddles` |
 
 ## Proofs repaired
 

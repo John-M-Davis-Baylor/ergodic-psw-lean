@@ -20,26 +20,27 @@ Names are in the namespace `ErgodicPSW` unless a longer name is given.
 | Definition 1.2 | `definition_1_2` | `Decomposition` |
 | Equation (2.1) | `Decomposition.integral_eq_sum`, `Decomposition.mem_S_iff` | `Decomposition` |
 | Definition 2.1, $q^{\mathbb N}$ | `asymptotic`, `definition_2_1`, `quantum_asymptotic_nat` | `Frequency`, `Examples` |
-| Example (2.2) | `example_2_2_region` | `Examples` |
+| Example (2.2) | `example_2_2_region`; limit of the sets $E_n$: `example_2_2_limit` | `Examples`, `Remarks` |
 | Definition 2.2, equations (2.3)–(2.6) | `relFreq`, `upperFreq`, `freq` | `Frequency` |
 | The supremum is attained | `exists_upperFreq_eq_relFreq`, `exists_isMaximalSub` | `Frequency` |
-| Definition 2.3 and the inclusions | `IsPeriodic`, `IsAlmostPeriodic`, `IsRegular`, `IsPeriodic.isAlmostPeriodic`, `IsAlmostPeriodic.isRegular`, `periodic_shift` | `Regular`, `Examples` |
+| Definition 2.3 and the inclusions | `IsPeriodic`, `IsAlmostPeriodic`, `IsRegular`, `IsPeriodic.isAlmostPeriodic`, `IsAlmostPeriodic.isRegular`; $p$-periodic time scales: `periodic_iff` | `Regular`, `Remarks` |
 | Example 2.1 | `pab_isPeriodic`, `T2_isPeriodic`, `T3_isRegular`, `T4_isRegular`; the regions are `pab_region`, `T2_region`, `T3_region`, `T4_region` | `Examples` |
-| Examples 2.2 and 2.3 | `T5_relFreq_one`, `T5_relFreq_two`, `T6_relFreq_one`, `T6_relFreq_two`, `T5_irregular`, `T6_irregular`, `blocks5`, `blocks6` | `Irregular` |
-| Definition 2.4 and remarks | `limitVectors`, `limitVectors_sum`, `le_relFreq`, `one_le_sum_relFreq` | `Criterion`, `Algorithm` |
+| Examples 2.2 and 2.3 | `T5_relFreq_one`, `T5_relFreq_two`, `T6_relFreq_one`, `T6_relFreq_two`, `T5_irregular`, `T6_irregular`, `blocks5`, `blocks6`; the numbers in the text: `ones_values`, `ends5_values`, `ends6_values`, `T6_frequencies`, `T1_counts`, `T2_counts`, `T4_counts` | `Irregular`, `Remarks` |
+| Definition 2.4 and remarks | `limitVectors`, `IsCoupled`, `exists_coupled`, `limitVectors_sum`, `le_relFreq`, `one_le_sum_relFreq` | `Criterion`, `Coupled`, `Algorithm` |
 | Definition 2.5 (weights) | `region_smul` | `Criterion` |
 | Lemma 2.1 | `lemma_2_1`, `liminf_eq_iInter` | `Algorithm` |
-| Theorem 2.2 | `theorem_2_2`, `unbounded_regular` | `Regular`, `Unbounded` |
+| Theorem 2.2 | `theorem_2_2`; bounded graininess is needed: `unbounded_regular`, `growing_unbounded` | `Regular`, `Unbounded`, `Remarks` |
 | Equation (3.1) | `equation_3_1` | `Regular` |
 | Equation (3.2) | false as printed: `equation_3_2_false`; replacement: `norm_cfreq_sub_le` | `Oscillation` |
-| Theorem 3.1 | `S_eq_iInter_cluster`, `S_eq_iInter_blocks`, `theorem_3_1_step_2`, `theorem_3_1_union_false` | `Criterion`, `Algorithm`, `Irregular` |
-| Example 3.1 | `example_3_1_region`, `example_3_1_irregular` | `Example31` |
-| Example 3.2 | `example_3_2_region`, `example_3_2_irregular` | `Example32` |
-| Example 3.3 | `T5_region`, `T6_region`, `T6_region_ssubset_union` | `Irregular` |
+| Theorem 3.1 | `S_eq_iInter_cluster`, `S_eq_iInter_blocks`, `S_eq_iInter_convex`, `theorem_3_1_step_2`; the union is wrong: `theorem_3_1_union_false`, `T6_growth` | `Criterion`, `Coupled`, `Algorithm`, `Irregular`, `Remarks` |
+| Example 3.1 | `example_3_1_region`, `example_3_1_irregular`, `example_3_1_subset` | `Example31`, `Remarks` |
+| Example 3.2 | `example_3_2_region`, `example_3_2_sequence`, `tendsto_example_3_2_line`, `example_3_2_eq`, `example_3_2_components`, `example_3_2_sequence_irregular` | `Example32`, `Example32Sequence`, `PoissonLimit`, `Example32Region` |
+| Example 3.3 | `T5_region`, `T6_region`, `example_3_3_T5`, `example_3_3_T6`, `T6_region_ssubset_union` | `Irregular`, `Example33` |
 | Section 4, partial derivatives, (4.1), discriminant | `hasDerivAt_profile_x`, `hasDerivAt_profile_y`, `equation_4_1`, `discriminant_eq`, `discriminant_neg` | `Components` |
-| Theorem 4.3 | `card_components_eq`, `theorem_4_3_regular`, `theorem_4_3_blocks` | `Components`, `Section4` |
+| Theorem 4.3 | `card_components_eq`, `card_components_region`, `regular_eq_region`, `theorem_4_3_regular`, `theorem_4_3_blocks`, `theorem_4_3_sq` | `Components`, `Section4` |
+| Example 4.1 | `example_4_1`, `example_4_1_saddles`, `example_4_1_region` | `Example41` |
 
-Not formalized: Theorems 4.1 and 4.2 (quoted from Morse theory; the proof of Theorem 4.3 here does not use them), the two numerical thresholds of Example 4.1, and the figures.
+Not formalized: Theorems 4.1 and 4.2 (quoted from Morse theory; the proof of Theorem 4.3 here does not use them) and the figures.
 
 ## Structure
 

@@ -18,7 +18,11 @@ with the regions of inequality (2.7) and draw the conclusions for `S(T)`.
 * `theorem_4_3_regular`: for regular `T`, every component of `S(T)` is simply connected and there
   are at most `n` of them, `n - 1` being the number of scattered asymptotic graininesses.
 * `theorem_4_3_blocks`: for irregular `T` with `p` limiting vectors at the block ends, at most
-  `1 + p (n - 1)` components, all simply connected. For `p ≤ n` this gives the printed `n²`.
+  `1 + p (n - 1)` components, all simply connected.
+* `theorem_4_3_sq`: at most `N²` components, if `p` is at most the number `N` of asymptotic
+  graininesses.
+* `card_components_region`, `regular_eq_region`: for regular `T` the number of components is one
+  more than the number of saddles with critical value at least `1`.
 -/
 
 open Set Filter Topology
@@ -134,5 +138,59 @@ theorem theorem_4_3_regular {T : TimeScale} (D : Decomposition T) {K : ℕ}
   congr 1
   exact Nat.card_congr (Equiv.subtypeSubtypeEquivSubtypeInter (· ∈ asymptotic D.g)
     fun m : ℝ × Bool ↦ m.2 = false)
+
+/-- **Theorem 4.3, the bound `N²`.** If `S(T)` is the intersection of the regions of at most `N`
+limiting vectors, where `N` is the number of asymptotic graininesses, then `S(T)` has at most `N²`
+components. The case without interval lengths needs the sharper count of the saddles. -/
+theorem theorem_4_3_sq {T : TimeScale} (D : Decomposition T) {m : ι → ℝ × Bool} {c : ℕ → ι}
+    (h : Labelling D.g m c) (hm : ∀ k, 0 < (m k).1) {p : ℕ} (hp : 0 < p) {P : Fin p → ι → ℝ}
+    (B : Blocks c p P) (hP : ∀ r k, 0 < P r k) (hpN : p ≤ Fintype.card ι) :
+    Nat.card (ConnectedComponents (S T)) ≤ Fintype.card ι ^ 2 := by
+  have : Nonempty ι := ⟨c 0⟩
+  have hN : 0 < Fintype.card ι := Fintype.card_pos
+  have hs : Fintype.card (Scattered m) ≤ Fintype.card ι := Fintype.card_subtype_le _
+  suffices h1 : Nat.card (ConnectedComponents (S T)) ≤ 1 + p * (Fintype.card ι - 1) by
+    refine h1.trans ?_
+    clear h1 hs
+    generalize Fintype.card ι = N at *
+    obtain ⟨N, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hN.ne'
+    rw [Nat.succ_eq_add_one, Nat.add_sub_cancel]
+    nlinarith
+  by_cases hstar : ∃ k, (m k).2 = true
+  · obtain ⟨k, hk⟩ := hstar
+    have h2 : Fintype.card (Scattered m) < Fintype.card ι :=
+      Fintype.card_subtype_lt (x := k) (by simp [hk])
+    refine (theorem_4_3_blocks D h hm hp B hP).1.trans ?_
+    gcongr; omega
+  · have h2 : ∀ k, (m k).2 = false := by simpa using hstar
+    have : Nonempty (Scattered m) := ⟨⟨c 0, h2 _⟩⟩
+    rw [S_eq_iInter_blocks D h (exists_length_bound hm c) hp B hP, iInter_region_eq_sublevel]
+    refine (card_components_iInter_discrete (fun k : Scattered m ↦ hm k)
+      (fun r (k : Scattered m) ↦ hP r k) fun r ↦ ?_).trans ?_
+    · simp [intervalRate, h2]
+    · rw [Fintype.card_fin]; gcongr
+
+/-- **Theorem 4.3, exact count for one region (2.7).** The number of components is one more than
+the number of saddles of the Morse function with critical value at least `1`. -/
+theorem card_components_region {m : ι → ℝ × Bool} {v : ι → ℝ} (hm : ∀ k, 0 < (m k).1)
+    (hv : ∀ k, 0 < v k) [hne : Nonempty (Scattered m)] :
+    Nat.card (ConnectedComponents (region m v)) =
+      (highSaddles (fun k : Scattered m ↦ (m k).1) (intervalRate m v) fun k ↦ v k).ncard + 1 := by
+  have hA : 0 ≤ intervalRate m v :=
+    mul_nonneg two_pos.le (Finset.sum_nonneg fun k _ ↦ (mul_pos (hv k) (hm k)).le)
+  have h := iInter_region_eq_sublevel (R := Unit) m fun _ ↦ v
+  rw [iInter_const] at h
+  rw [← card_components_eq (fun k : Scattered m ↦ hm k) (fun k : Scattered m ↦ hv k) hA, h]
+
+/-- For regular `T`, `S(T)` is one region (2.7). With `card_components_region` this gives the exact
+number of components in **Theorem 4.3**. -/
+theorem regular_eq_region {T : TimeScale} (D : Decomposition T) {K : ℕ}
+    {Sm : ℝ × Bool → Set ℕ} {d : ℝ × Bool → ℕ} (hreg : RegularData D.g K Sm d)
+    (hbdd : ∃ C, ∀ n, D.s n ≤ C) [Fintype (asymptotic D.g)]
+    (hpos : ∀ m ∈ asymptotic D.g, 0 < m.1) :
+    S T = region (Subtype.val : asymptotic D.g → ℝ × Bool) fun k ↦ (d k : ℝ) := by
+  ext l
+  rw [theorem_2_2 D hreg hbdd hpos l, region, mem_ofPred_eq]
+  simp only [Real.rpow_natCast]
 
 end ErgodicPSW
