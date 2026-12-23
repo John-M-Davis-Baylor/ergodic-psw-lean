@@ -289,27 +289,29 @@ noncomputable def G22 : GrainSeq where
     · exact sub_nonneg.2 (pow_le_one₀ (by norm_num) (by norm_num))
   maximal n h := by simp at h ⊢; omega
 
-/-- **The example (2.2)**, with its intervals corrected. The interval lengths tend to `0` and do
-not contribute: the region is the Hilger disk `{|1 + λ| < 1}`. -/
-theorem example_2_2_region : S G22.T = {l | ‖1 + l‖ < 1} := by
+/-- The interval lengths of (2.2) tend to `0`, and the gaps tend to `1`. -/
+theorem labelling22 : Labelling G22.D.g ![(0, true), (1, false)] alt := by
   have h0 : Tendsto (fun n : ℕ ↦ (9 / 10 : ℝ) ^ (n / 2)) atTop (𝓝 0) :=
     (tendsto_pow_atTop_nhds_zero_of_lt_one (by norm_num) (by norm_num)).comp
       (Nat.tendsto_div_const_atTop two_ne_zero)
-  rw [cyclic_region G22.D (m := ![(0, true), (1, false)])
-    (c := alt) (d := ![1, 1])
-    (fun ε hε ↦ ?_) two_pos alt_count (fun k ↦ by fin_cases k <;> simp)
+  intro ε hε
+  filter_upwards [h0.eventually_lt_const hε, eventually_gt_atTop 1] with n h1 h2
+  have h3 : (0 : ℝ) < (9 / 10) ^ (n / 2) := by positivity
+  rw [GrainSeq.D_g]
+  by_cases h : n % 2 = 0
+  · refine ⟨?_, by simp [G22, alt, h]⟩
+    simp only [G22, alt, h, if_true, Matrix.cons_val_zero, sub_zero]
+    rwa [abs_of_pos h3]
+  · refine ⟨?_, by simp [G22, alt, h]⟩
+    simp only [G22, alt, h, if_false, h2.ne', Matrix.cons_val_one, Matrix.cons_val_zero]
+    rw [abs_lt]; constructor <;> linarith
+
+/-- **The example (2.2)**, with its intervals corrected. The interval lengths tend to `0` and do
+not contribute: the region is the Hilger disk `{|1 + λ| < 1}`. -/
+theorem example_2_2_region : S G22.T = {l | ‖1 + l‖ < 1} := by
+  rw [cyclic_region G22.D labelling22 two_pos alt_count (fun k ↦ by fin_cases k <;> simp)
     (by simp [pair, Fin.sum_univ_two])]
-  · ext l
-    simp [region, Finset.sum_filter, Finset.prod_filter, Fin.sum_univ_two, Fin.prod_univ_two]
-  · filter_upwards [h0.eventually_lt_const hε, eventually_gt_atTop 1] with n h1 h2
-    have h3 : (0 : ℝ) < (9 / 10) ^ (n / 2) := by positivity
-    rw [GrainSeq.D_g]
-    by_cases h : n % 2 = 0
-    · refine ⟨?_, by simp [G22, alt, h]⟩
-      simp only [G22, alt, h, if_true, Matrix.cons_val_zero, sub_zero]
-      rwa [abs_of_pos h3]
-    · refine ⟨?_, by simp [G22, alt, h]⟩
-      simp only [G22, alt, h, if_false, h2.ne', Matrix.cons_val_one, Matrix.cons_val_zero]
-      rw [abs_lt]; constructor <;> linarith
+  ext l
+  simp [region, Finset.sum_filter, Finset.prod_filter, Fin.sum_univ_two, Fin.prod_univ_two]
 
 end ErgodicPSW

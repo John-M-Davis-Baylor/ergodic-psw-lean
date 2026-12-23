@@ -784,4 +784,99 @@ theorem card_components_le (hm : ∀ i, 0 < m i) (hd : ∀ i, 0 < d i) (hA0 : 0 
   rw [card_components_eq hm hd hA0]
   exact Nat.succ_le_succ (highSaddles_finite_card hm hd hA0 (Or.inr ‹_›)).2
 
+/-! ### Counting the high saddles -/
+
+/-- Two critical points without a pole `-1/mᵢ` between them are equal. -/
+theorem eq_of_no_pole (hm : ∀ i, 0 < m i) (hd : ∀ i, 0 < d i) [Nonempty J] {x y : ℝ}
+    (hx : x ∈ highSaddles m A d) (hy : y ∈ highSaddles m A d)
+    (h : ∀ i, (-1 / m i ≤ x ∧ -1 / m i ≤ y) ∨ (x ≤ -1 / m i ∧ y ≤ -1 / m i)) : x = y := by
+  rcases lt_trichotomy x y with hxy | hxy | hxy
+  · obtain ⟨i, h1, h2⟩ := exists_pole_between hm hd (Or.inr ‹_›) hxy hx.2.1 hy.2.1 hx.1 hy.1
+    rcases h i with h | h <;> linarith
+  · exact hxy
+  · obtain ⟨i, h1, h2⟩ := exists_pole_between hm hd (Or.inr ‹_›) hxy hy.2.1 hx.2.1 hy.1 hx.1
+    rcases h i with h | h <;> linarith
+
+/-- Every critical point has a pole to its right. -/
+theorem exists_pole_right (hm : ∀ i, 0 < m i) (hd : ∀ i, 0 < d i) (hA0 : 0 ≤ A) [Nonempty J] {z : ℝ}
+    (hz : z ∈ highSaddles m A d) : ∃ i, z < -1 / m i := by
+  by_contra! h
+  have h3 : ∀ i, 0 < 1 + m i * z := fun i ↦ by
+    refine lt_of_le_of_ne ?_ (regAt_real.1 hz.1 i).symm
+    have := (div_le_iff₀ (hm i)).1 (h i)
+    linarith
+  have h4 : 0 < ∑ i, m i * d i / (1 + m i * z) := Finset.sum_pos (fun i _ ↦
+    div_pos (mul_pos (hm i) (hd i)) (h3 i)) Finset.univ_nonempty
+  have h5 := hz.2.1
+  unfold slope at h5
+  linarith
+
+/-- Without interval lengths (`A = 0`), every critical point has a pole to its left. -/
+theorem exists_pole_left (hm : ∀ i, 0 < m i) (hd : ∀ i, 0 < d i) [Nonempty J] {z : ℝ}
+    (hz : z ∈ highSaddles m 0 d) : ∃ i, -1 / m i < z := by
+  by_contra! h
+  have h3 : ∀ i, 1 + m i * z < 0 := fun i ↦ by
+    refine lt_of_le_of_ne ?_ (regAt_real.1 hz.1 i)
+    have := (le_div_iff₀ (hm i)).1 (h i)
+    linarith
+  have h4 : ∑ i, m i * d i / (1 + m i * z) < 0 := Finset.sum_neg (fun i _ ↦
+    div_neg_of_pos_of_neg (mul_pos (hm i) (hd i)) (h3 i)) Finset.univ_nonempty
+  have h5 := hz.2.1
+  unfold slope at h5
+  linarith
+
+/-- Without interval lengths there are fewer saddles than scattered graininesses. -/
+theorem highSaddles_card_lt (hm : ∀ i, 0 < m i) (hd : ∀ i, 0 < d i) [Nonempty J] :
+    (highSaddles m 0 d).ncard + 1 ≤ Fintype.card J := by
+  classical
+  have h1 : ∀ z ∈ highSaddles m 0 d, ∃ i, z < -1 / m i ∧ ∀ j, z < -1 / m j → -1 / m i ≤ -1 / m j := by
+    intro z hz
+    obtain ⟨i₀, hi₀⟩ := exists_pole_right hm hd le_rfl hz
+    obtain ⟨i, hi, hmin⟩ := Finset.exists_min_image
+      ((Finset.univ : Finset J).filter fun i ↦ z < -1 / m i) (fun i ↦ -1 / m i) ⟨i₀, by simpa⟩
+    exact ⟨i, (Finset.mem_filter.1 hi).2, fun j hj ↦ hmin j (by simpa using hj)⟩
+  choose! F hF hFmin using h1
+  have key : ∀ x ∈ highSaddles m 0 d, ∀ y ∈ highSaddles m 0 d, x < y → F x ≠ F y := by
+    intro x hx y hy hxy he
+    obtain ⟨i, h2, h3⟩ := exists_pole_between hm hd (Or.inr ‹_›) hxy hx.2.1 hy.2.1 hx.1 hy.1
+    have h4 := hFmin x hx i h2
+    have h5 := hF y hy
+    rw [he] at h4; linarith
+  have hinj : InjOn F (highSaddles m 0 d) := by
+    intro x hx y hy he
+    rcases lt_trichotomy x y with h | h | h
+    exacts [absurd he (key x hx y hy h), h, absurd he.symm (key y hy x hx h)]
+  -- the leftmost pole is never the next pole to the right
+  obtain ⟨i₀, -, hi₀⟩ := Finset.exists_min_image (Finset.univ : Finset J) (fun i ↦ -1 / m i)
+    Finset.univ_nonempty
+  have hmaps : MapsTo F (highSaddles m 0 d) (univ \ {i₀}) := by
+    refine fun z hz ↦ ⟨mem_univ _, fun h ↦ ?_⟩
+    obtain ⟨i, hi⟩ := exists_pole_left hm hd hz
+    have h2 := hF z hz
+    rw [mem_singleton_iff.1 h] at h2
+    linarith [hi₀ i (Finset.mem_univ i)]
+  have h2 := Set.ncard_le_ncard_of_injOn F hmaps hinj (Set.toFinite _)
+  rw [Set.ncard_sdiff_singleton_of_mem (mem_univ i₀), Set.ncard_univ, Nat.card_eq_fintype_card] at h2
+  have := Fintype.card_pos (α := J)
+  omega
+
+/-- **Theorem 4.3 for intersections without interval lengths**: at most `1 + |R| (|J| - 1)`
+components. -/
+theorem card_components_iInter_discrete [Fintype R] [Nonempty J] (hm : ∀ i, 0 < m i)
+    (hd : ∀ r i, 0 < ds r i) (hA0 : ∀ r, As r = 0) :
+    Nat.card (ConnectedComponents (sublevel m As ds)) ≤
+      1 + Fintype.card R * (Fintype.card J - 1) := by
+  have hfin : (allSaddles m As ds).Finite := Set.finite_iUnion fun r ↦
+    (highSaddles_finite_card hm (hd r) (hA0 r).ge (Or.inr ‹_›)).1
+  refine (card_components_le_saddles hd hfin).2.trans ?_
+  have h4 : (allSaddles m As ds).ncard ≤ ∑ r : R, (highSaddles m (As r) (ds r)).ncard := by
+    simpa [allSaddles] using
+      Finset.set_ncard_biUnion_le Finset.univ fun r ↦ highSaddles m (As r) (ds r)
+  have h5 : ∑ r : R, (highSaddles m (As r) (ds r)).ncard ≤
+      Fintype.card R * (Fintype.card J - 1) := by
+    rw [← smul_eq_mul, ← Finset.card_univ]
+    refine Finset.sum_le_card_nsmul Finset.univ _ _ fun r _ ↦ ?_
+    rw [hA0 r]; have := highSaddles_card_lt hm (hd r); omega
+  omega
+
 end ErgodicPSW

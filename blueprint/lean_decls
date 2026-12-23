@@ -48,3 +48,16 @@ ErgodicPSW.card_components_iInter_le
 ErgodicPSW.simplyConnected_component
 ErgodicPSW.theorem_4_3_regular
 ErgodicPSW.theorem_4_3_blocks
+ErgodicPSW.exists_coupled
+ErgodicPSW.S_eq_iInter_convex
+ErgodicPSW.tendsto_poisson_half
+ErgodicPSW.tendsto_example_3_2_line
+ErgodicPSW.example_3_2_sequence
+ErgodicPSW.region32_subset
+ErgodicPSW.example_3_2_eq
+ErgodicPSW.example_3_3_T5
+ErgodicPSW.example_3_3_T6
+ErgodicPSW.theorem_4_3_sq
+ErgodicPSW.example_4_1
+ErgodicPSW.example_4_1_saddles
+ErgodicPSW.example_3_2_components
